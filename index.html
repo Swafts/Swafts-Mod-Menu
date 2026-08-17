@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swafts Menu — Gorilla Tag Mod</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23A855F7'/><text x='50' y='70' font-size='55' font-weight='bold' text-anchor='middle' fill='white'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0D12;--card:#15151D;--border:#23232E;--purple:#A855F7;--blue:#3B82F6;--green:#22C55E;--yellow:#FFD700;--red:#FF4D4D;--pink:#EC4899;--cyan:#22D3EE;--gray:#A3A3B0;--text:#E8E8F0;--pick:#A855F7;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--purple);color:#fff;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px;}
+::-webkit-scrollbar-thumb:hover{background:var(--purple);}
+
+/* ============ SNOW ============ */
+#snow{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden;}
+#snow span{position:absolute;top:-15px;border-radius:50%;opacity:.95;animation:fall linear infinite;}
+@keyframes fall{to{transform:translateY(110vh);opacity:.2;}}
+
+/* ============ PROGRESS ============ */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue),var(--purple),var(--pink));box-shadow:0 0 12px rgba(168,85,247,.7);}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:rgba(13,13,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s;}
+nav.scrolled{border-color:var(--border);background:rgba(13,13,18,.94);}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Press Start 2P",monospace;font-size:.8rem;}
+.brand .logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--pick),#7C3AED);display:flex;align-items:center;justify-content:center;font-style:italic;font-weight:800;color:#fff;box-shadow:0 0 16px rgba(168,85,247,.6);font-size:.7rem;}
+.brand em{color:var(--pick);font-style:italic;}
+nav .links{display:flex;gap:26px;font-size:.92rem;color:var(--gray);}
+nav .links a{transition:color .2s;}
+nav .links a:hover{color:var(--pick);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+@media(max-width:700px){nav .links{display:none;}.brand{font-size:.6rem;}}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;border-radius:10px;font-weight:800;font-size:1rem;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s;font-family:inherit;}
+.btn svg{width:18px;height:18px;}
+.btn:hover{transform:translateY(-3px) scale(1.02);}
+.btn:active{transform:translateY(0) scale(.98);}
+.btn-rainbow{background:linear-gradient(90deg,#FF4D4D,#FFA500,#FFD700,#22C55E,#3B82F6,#A855F7,#FF4D4D);background-size:300% 100%;color:#0D0D12;animation:shimmer 4s linear infinite;box-shadow:0 8px 30px rgba(168,85,247,.45);}
+.btn-rainbow:hover{filter:brightness(1.08);box-shadow:0 12px 38px rgba(236,72,153,.5);}
+@keyframes shimmer{to{background-position:300% 0;}}
+.btn-ghost{background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text);}
+.btn-ghost:hover{border-color:var(--purple);box-shadow:0 8px 24px rgba(168,85,247,.25);}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 20px 70px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 20% 80%,rgba(255,77,77,.35),transparent 55%),radial-gradient(circle at 80% 20%,rgba(59,130,246,.35),transparent 55%),radial-gradient(circle at 50% 50%,rgba(255,215,0,.12),transparent 45%),radial-gradient(circle at 90% 75%,rgba(168,85,247,.3),transparent 50%),linear-gradient(180deg,#0b0b12 0%,#12101c 55%,#0D0D12 100%);}
+.hero .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;animation:orbFloat 9s ease-in-out infinite;}
+.orb.o1{width:300px;height:300px;background:var(--pink);top:12%;left:8%;}
+.orb.o2{width:260px;height:260px;background:var(--blue);bottom:15%;right:10%;animation-delay:3s;}
+.orb.o3{width:220px;height:220px;background:var(--green);top:55%;left:22%;animation-delay:6s;}
+.orb.o4{width:240px;height:240px;background:var(--yellow);top:18%;right:28%;animation-delay:1.5s;}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-40px) scale(1.1);}}
+.hero>*{position:relative;z-index:1;}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:99px;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.5);color:#E9D5FF;font-size:.78rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;backdrop-filter:blur(6px);}
+.hero .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{50%{opacity:.3;}}
+.hero h1{font-family:"Press Start 2P",monospace;font-size:clamp(1.9rem,7.5vw,4.2rem);letter-spacing:3px;line-height:1.4;margin:30px 0 8px;background:linear-gradient(90deg,#FF4D4D,#FFA500,#FFD700,#22C55E,#3B82F6,#A855F7,#FF4D4D);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite;text-shadow:0 0 60px rgba(168,85,247,.25);}
+.hero h1 span{display:block;font-size:clamp(.9rem,3.2vw,1.7rem);letter-spacing:6px;margin-top:16px;}
+.hero p.sub{max-width:640px;color:var(--gray);font-size:clamp(1rem,2.4vw,1.2rem);font-weight:500;margin:26px auto 40px;}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.hero .version-chip{margin-top:30px;display:inline-flex;align-items:center;gap:8px;font-family:Consolas,monospace;font-size:.82rem;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:7px 16px;border-radius:8px;}
+.hero .version-chip b{color:var(--pick);}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:44px;margin-top:54px;}
+.stat{text-align:center;min-width:110px;}
+.stat .num{font-family:"Press Start 2P",monospace;font-size:1.6rem;text-shadow:0 0 24px currentColor;}
+.stat .lbl{font-size:.76rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:10px;}
+.s-red{color:var(--red);}.s-yellow{color:var(--yellow);}.s-green{color:var(--green);}.s-blue{color:var(--blue);}.s-purple{color:var(--purple);}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--purple);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;animation:bob 2s ease-in-out infinite;font-family:"Press Start 2P",monospace;}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+/* ============ MARQUEE ============ */
+.marquee{overflow:hidden;background:#0A0A0F;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:15px 0;}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 28s linear infinite;}
+.marquee-track span{font-family:"Press Start 2P",monospace;font-size:.7rem;white-space:nowrap;display:flex;align-items:center;gap:44px;text-shadow:0 0 14px currentColor;}
+.marquee-track span::after{content:"✦";color:var(--gray);font-size:.6rem;text-shadow:none;}
+@keyframes scroll{to{transform:translateX(-50%);}}
+
+/* ============ SECTIONS ============ */
+section{padding:100px 20px;position:relative;}
+.wrap{max-width:1100px;margin:0 auto;}
+.section-head{text-align:center;margin-bottom:56px;}
+.section-head .kicker{font-size:.75rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--pick);}
+.section-head h2{font-family:"Press Start 2P",monospace;font-size:clamp(1.2rem,3.6vw,2rem);letter-spacing:2px;line-height:1.6;margin-top:14px;color:#fff;}
+.section-head h2 em{color:var(--pick);font-style:normal;}
+.section-head .line{width:90px;height:4px;margin:18px auto 0;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue),var(--purple));}
+.section-head p{color:var(--gray);margin-top:16px;font-size:1.02rem;}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ============ MODS GRID ============ */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;gap:14px;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,var(--purple));opacity:.8;}
+.card:hover{transform:translateY(-6px);border-color:var(--acc,var(--purple));box-shadow:0 16px 44px -14px var(--glow,rgba(168,85,247,.5));}
+.card .icon{width:46px;height:46px;border-radius:12px;background:var(--tint,rgba(168,85,247,.12));color:var(--acc,var(--purple));display:flex;align-items:center;justify-content:center;border:1px solid var(--acc,var(--purple));box-shadow:0 0 18px var(--glow,rgba(168,85,247,.3));}
+.card .icon svg{width:22px;height:22px;}
+.card h3{font-size:1.12rem;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.card .pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--tint,rgba(168,85,247,.12));color:var(--acc,var(--purple));border:1px solid var(--acc,var(--purple));white-space:nowrap;}
+.card p{color:var(--gray);font-size:.93rem;}
+.c-purple{--acc:var(--purple);--glow:rgba(168,85,247,.5);--tint:rgba(168,85,247,.1);}
+.c-pink{--acc:var(--pink);--glow:rgba(236,72,153,.5);--tint:rgba(236,72,153,.1);}
+.c-blue{--acc:var(--blue);--glow:rgba(59,130,246,.5);--tint:rgba(59,130,246,.1);}
+.c-green{--acc:var(--green);--glow:rgba(34,197,94,.5);--tint:rgba(34,197,94,.1);}
+.c-yellow{--acc:var(--yellow);--glow:rgba(255,215,0,.4);--tint:rgba(255,215,0,.08);}
+.c-red{--acc:var(--red);--glow:rgba(255,77,77,.5);--tint:rgba(255,77,77,.1);}
+.c-cyan{--acc:var(--cyan);--glow:rgba(34,211,238,.5);--tint:rgba(34,211,238,.1);}
+.not-mods{text-align:center;color:var(--gray);font-size:.88rem;margin-top:34px;font-style:italic;}
+.not-mods b{color:var(--pick);font-style:normal;}
+
+/* ============ THEMES ============ */
+.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 24px;}
+.swatch-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:74px;}
+.swatch{width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.85);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.swatch:hover{transform:translateY(-5px) scale(1.08);box-shadow:0 0 22px var(--g,rgba(255,255,255,.3));border-color:#fff;}
+.swatch-wrap.active .swatch{border-color:#fff;box-shadow:0 0 0 3px rgba(168,85,247,.5),0 0 28px var(--g,rgba(255,255,255,.4));transform:translateY(-4px) scale(1.06);}
+.swatch-name{font-size:.74rem;color:var(--gray);}
+.swatch-wrap.active .swatch-name{color:#fff;font-weight:700;}
+
+/* ============ FOOTER ============ */
+footer{border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue),var(--purple)) 1;text-align:center;padding:44px 20px;}
+footer .f-links{display:flex;justify-content:center;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+footer .f-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;border:1px solid var(--border);font-size:.88rem;font-weight:600;color:var(--text);transition:transform .2s,border-color .2s,box-shadow .2s;background:var(--card);}
+footer .f-links a svg{width:17px;height:17px;}
+footer .f-links a:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:0 8px 24px rgba(168,85,247,.3);}
+footer .f-links .discord:hover{border-color:#5865F2;box-shadow:0 8px 24px rgba(88,101,242,.35);}
+footer p{color:#6B6B78;font-size:.86rem;}
+
+/* ============ BACK TO TOP ============ */
+#toTop{position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(168,85,247,.5);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s;z-index:150;}
+#toTop.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+#toTop:hover{filter:brightness(1.12);}
+#toTop svg{width:20px;height:20px;}
+
+/* ============ TOAST ============ */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card);border:1px solid var(--pick);color:var(--text);padding:12px 22px;border-radius:10px;z-index:250;opacity:0;transition:all .35s ease;box-shadow:0 10px 40px rgba(0,0,0,.6);font-size:.9rem;display:flex;align-items:center;gap:10px;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast .dot{width:10px;height:10px;border-radius:50%;background:var(--pick);flex-shrink:0;box-shadow:0 0 10px var(--pick);}
+
+/* ============ MOBILE ============ */
+@media(max-width:640px){
+nav{padding:12px 18px;}
+.hero{padding-top:110px;}
+.stats{gap:24px;margin-top:40px;}
+.stat .num{font-size:1rem;}
+section{padding:72px 16px;}
+footer .f-links a{width:100%;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="snow"></div>
+<div id="progress"></div>
+
+<nav id="nav">
+  <a href="#top" class="brand"><span class="logo">S</span>Swafts <em>Menu</em></a>
+  <div class="links">
+    <a href="#mods">Mods</a>
+    <a href="#themes">Themes</a>
+  </div>
+  <div class="nav-right">
+    <a href="SwaftsMENU.dll" download class="btn btn-rainbow" style="padding:10px 22px;font-size:.9rem;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download
+    </a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+  <div class="tag">Mod Menu</div>
+  <h1>SWAFTS MENU<span>FOR GORILLA TAG</span></h1>
+  <p class="sub">The best mod menu for Gorilla Tag — platforms, fly, noclip, tag gun and more.</p>
+  <div class="hero-buttons">
+    <a href="SwaftsMENU.dll" download class="btn btn-rainbow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download SwaftsMENU.dll
+    </a>
+    <a href="#mods" class="btn btn-ghost">View the mods</a>
+  </div>
+  <div class="version-chip">VERSION <b>1.0.0</b> · SwaftsMENU.dll</div>
+  <div class="stats">
+    <div class="stat"><div class="num s-red">7</div><div class="lbl">Mods</div></div>
+    <div class="stat"><div class="num s-yellow">13</div><div class="lbl">Themes</div></div>
+    <div class="stat"><div class="num s-green">1.0</div><div class="lbl">Version</div></div>
+  </div>
+  <div class="scroll-hint">▼ SCROLL</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<section id="mods">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">The Main Page</div>
+      <h2>ALL <em>MODS</em></h2>
+      <div class="line"></div>
+      <p>Open the menu with the left secondary button, or hold T on your keyboard.</p>
+    </div>
+    <div class="grid">
+      <div class="card c-red reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Platforms <span class="pill">[GRIP]</span></h3>
+        <p>Theme-colored platform on each hand while gripping.</p>
+      </div>
+      <div class="card c-blue reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17.8 19.2-1.8-8.2 3.5-3.5c1.4-1.4 1.9-3.5 1.4-4.5-.5-1-2.5-.5-4 1L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+        <h3>Fly <span class="pill">[A]</span></h3>
+        <p>Fly forward while holding A.</p>
+      </div>
+      <div class="card c-yellow reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Speed Boost <span class="pill">[TOGGLE]</span></h3>
+        <p>Real boost: jump speed 12, jump multiplier 1.5.</p>
+      </div>
+      <div class="card c-green reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+        <h3>Anti-Report (Disconnect) <span class="pill">[ON BY DEFAULT]</span></h3>
+        <p>Auto-on; disconnects if someone reports you.</p>
+      </div>
+      <div class="card c-purple reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <h3>Noclip <span class="pill">[B]</span></h3>
+        <p>Hold B to phase through walls.</p>
+      </div>
+      <div class="card c-cyan reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></div>
+        <h3>Tag Gun <span class="pill">[TRIGGER]</span></h3>
+        <p>Laser + rig teleports behind player, tags them, auto-releases.</p>
+      </div>
+      <div class="card c-pink reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></div>
+        <h3>Disconnect Button <span class="pill">[TAP]</span></h3>
+        <p>Cube on menu side; tap to leave room (toggleable in settings).</p>
+      </div>
+    </div>
+    <p class="not-mods reveal">Not mods, but in the menu: <b>Settings</b> (Return to Main, Menu Settings).</p>
+  </div>
+</section>
+
+<section id="themes" style="background:#101018;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Pick Your Color</div>
+      <h2>MENU <em>THEMES</em></h2>
+      <div class="line"></div>
+      <p>13 themes — the panel, the arrows, the platforms and the Tag Gun laser all match the color you pick.</p>
+    </div>
+    <div class="themes reveal" id="themeRow"></div>
+    <p class="not-mods reveal">Click a color to preview it as the site theme.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="f-links">
+    <a class="discord" href="https://discord.gg/qGFj3c7bs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg> Discord</a>
+    <a href="https://www.youtube.com/@Swafts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
+  </div>
+  <p>Swafts Menu v1.0.0 — not affiliated with Another Axiom.</p>
+</footer>
+
+<button id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<div class="toast" id="toast"><span class="dot" id="toastDot"></span><span id="toastText">Theme applied</span></div>
+
+<script>
+const snowEl=document.getElementById('snow');
+const snowColors=['#ffffff','#ff9d9d','#ffd700','#90ee90','#9db9ff','#ff9df1','#c084fc'];
+for(let i=0;i<70;i++){
+  const f=document.createElement('span');
+  const s=(Math.random()*4+3).toFixed(1);
+  const c=snowColors[Math.floor(Math.random()*snowColors.length)];
+  f.style.width=s+'px';
+  f.style.height=s+'px';
+  f.style.left=Math.random()*100+'%';
+  f.style.background=c;
+  f.style.animationDuration=(Math.random()*6+4).toFixed(1)+'s';
+  f.style.animationDelay=(-Math.random()*10).toFixed(1)+'s';
+  f.style.filter='drop-shadow(0 0 6px '+c+')';
+  snowEl.appendChild(f);
+}
+
+const themes=[
+  ["Red","#FF7F7F","rgba(255,127,127,.4)"],["Orange","#FFA500","rgba(255,165,0,.4)"],["Yellow","#FFFF00","rgba(255,255,0,.35)"],["Green","#00FF00","rgba(0,255,0,.35)"],["Light Green","#90EE90","rgba(144,238,144,.35)"],["Blue","#0000FF","rgba(59,130,246,.5)"],["Light Blue","#ADD8E6","rgba(173,216,230,.4)"],["Black","#000000","rgba(255,255,255,.3)"],["Brown","#8B4513","rgba(139,69,19,.4)"],["Purple","#800080","rgba(168,85,247,.45)"],["Pink","#FFC0CB","rgba(255,192,203,.4)"],["Maroon","#800000","rgba(128,0,0,.4)"],["Peach","#FFDAB9","rgba(255,218,185,.4)"]
+];
+const row=document.getElementById('themeRow');
+const toast=document.getElementById('toast');
+const toastText=document.getElementById('toastText');
+const toastDot=document.getElementById('toastDot');
+const showToast=(msg,color)=>{
+  toastText.textContent=msg;
+  toastDot.style.background=color;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t=setTimeout(()=>toast.classList.remove('show'),1600);
+};
+const applyTheme=(name,color)=>{
+  document.documentElement.style.setProperty('--pick',color);
+  document.querySelectorAll('.swatch-wrap').forEach(w=>w.classList.toggle('active',w.dataset.name===name));
+  showToast('Menu theme: '+name,color);
+};
+themes.forEach(([name,color,glow])=>{
+  const w=document.createElement('div');
+  w.className='swatch-wrap';
+  w.dataset.name=name;
+  w.innerHTML='<div class="swatch" style="background:'+color+';--g:'+glow+'" title="'+name+'"></div><span class="swatch-name">'+name+'</span>';
+  w.addEventListener('click',()=>applyTheme(name,color));
+  row.appendChild(w);
+});
+applyTheme('Red','#FF7F7F');
+
+const marqueeItems=['PLATFORMS','FLY','SPEED BOOST','ANTI-REPORT','NOCLIP','TAG GUN','DISCONNECT BUTTON'];
+const colors=['#FF4D4D','#3B82F6','#FFD700','#22C55E','#A855F7','#EC4899'];
+const track=document.getElementById('marquee');
+let html='';
+for(let i=0;i<2;i++){
+  marqueeItems.forEach((m,idx)=>html+='<span style="color:'+colors[idx%6]+'">'+m+'</span>');
+}
+track.innerHTML=html;
+
+const nav=document.getElementById('nav');
+const progress=document.getElementById('progress');
+const toTop=document.getElementById('toTop');
+const onScroll=()=>{
+  const y=window.scrollY;
+  nav.classList.toggle('scrolled',y>40);
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(h>0?(y/h)*100:0)+'%';
+  toTop.classList.toggle('show',y>600);
+};
+window.addEventListener('scroll',onScroll);onScroll();
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:0.12});
+revealEls.forEach((el,i)=>{
+  el.style.transitionDelay=(i%4)*70+'ms';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
